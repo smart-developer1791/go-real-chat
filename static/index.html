@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Real Chat</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .typing-dot {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen flex items-center justify-center p-4">
+  
+  <!-- Username modal -->
+  <div id="nameModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl p-10 max-w-md w-full text-center">
+      <h1 class="text-3xl font-bold text-indigo-700 mb-6">Enter Your Name</h1>
+      <input id="nameInput" type="text" placeholder="Your name"
+             class="w-full p-3 border rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <button id="nameBtn"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+        Join Chat
+      </button>
+    </div>
+  </div>
+
+  <!-- Chat UI -->
+  <div class="bg-white/90 backdrop-blur shadow-2xl rounded-2xl p-6 max-w-3xl w-full flex flex-col h-[80vh]">
+    
+    <!-- Chat messages -->
+    <div id="messages" class="flex-1 overflow-y-auto space-y-2 mb-2 p-2"></div>
+    
+    <!-- Typing indicator -->
+    <div id="typingLine" class="text-gray-500 text-sm mb-2 min-h-[1rem]"></div>
+    
+    <!-- Input form -->
+    <div class="flex space-x-2">
+      <input id="msgInput" type="text" placeholder="Type a message..."
+             class="flex-1 p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+
+      <button id="sendBtn"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+        Send
+      </button>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
